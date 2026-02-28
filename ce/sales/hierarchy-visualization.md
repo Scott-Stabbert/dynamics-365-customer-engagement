@@ -24,25 +24,29 @@ Watch this video for a quick overview of visual hierarchy:
 
 ## Types of hierarchies
 
-Visual hierarchies are flexible, allowing you to display data from a single table, multiple tables, or a mix of both.  
+Visual hierarchies are flexible, allowing you to display data from a single table, multiple tables, or a mix of both.
 
 ### Single table
 
-Hierarchies can be created from data in a single table with a **self-referential** relationship that allows each row in the table to reference its parent row. For example, accounts can point at their parent account, allowing a hierarchy of accounts to be defined.  
+Hierarchies can show related data that all comes from a single table, such as hierarchy of accounts that shows a target account, and all the child accounts under it.
 
-The following screenshots show an example of a single table hierarchy of accounts in the designer and how it appears to users.  
-
-- In designer view, admins design a single table hierarchy by selecting **Expand all levels** for the table in the designer.  
-    :::image type="content" source="media/hierarchy-visualization-example.png" alt-text="Screenshot of a visual hierarchy.":::  
-- Users view the hierarchy of a selected account and its related children.  
+- The key to a creating a single table hierarchy is to add the table once in the designer, and to enable the **Expand all levels** setting for the table which tells the hierarchy to display not just the target account, but all the child accounts under the target record.
+  
+- When you enable **Expand all levels**, you also need to specify the relationship that defines the parent-child relationship for records in the table. In the standard Account table in Dataverse, this relationship is called 'parentaccountid'.
+    :::image type="content" source="media/hierarchy-visualization-example.png" alt-text="Screenshot of a visual hierarchy.":::
+  
+- After selecting a form to use for the tiles, and a form to use for the detail view when a tile is selected, you can save the hierarchy and click Preview.
     :::image type="content" source="media/hierarchy-visualization-example-user-view.png" alt-text="Screenshot of a visual hierarchy in user view.":::  
+
 
 ### Multi-table
 
-Hierarchies can also visually include data from different tables. For example, you might want to provide your sellers an Account view that shows related opportunities and contacts as illustrated below.  
+Multi-table hierarchies display related data from multiple tables. For example, you can design a hierarchy that shows a target account with related opportunities and contacts as illustrated below. In this scenario, 'Expand all levels' is not selected, and the hierarchy displays opportunties and contacts with a direct link to the single target account.  
 
-- In designer view, admins design a multi-table hierarchy by adding child nodes for related table.  
+- In designer view, admins design a multi-table hierarchy by clicking the plus(+) sign under the first table, and adding related table(s).  
     :::image type="content" source="media/cross-table-hierarchy-visualization-example.png" alt-text="Screenshot of a multi-table hierarchy visualization in the designer with Account, Contact, and Opportunity.":::
+
+- When configuring a child table, you can add the same table more than once. In this example, we have added the opportunity table twice, and for the 'View', selected the sytem views 'Open opportunities' for one node, and 'Closed opportuntites' for the other node.  Changing the display name and color for each further helps visual distinguish the children in this multi-table hierarchy.
 
 - In the user view, the hierarchy shows the account and its related contacts, open opportunities, and closed opportunities.  
     :::image type="content" source="media/cross-table-hierarchy-visualization-example-user-view.png" alt-text="Screenshot of a multi-table hierarchy visualization in user view with Account, Contact, and Opportunity.":::
@@ -63,10 +67,4 @@ The visual hierarchy feature includes the following key capabilities:
 
 ## Getting started with visual hierarchy
 
-To get started with visual hierarchy, follow these steps:  
-
-1. Admin [designs a hierarchy](create-activate-hierarchy-visualizations.md).  
-1. Admin [grants access to hierarchies](create-activate-hierarchy-visualizations.md#grant-permissions-to-visual-hierarchy-feature).  
-1. Admin [adds a View hierarchy entry point](add-hierarchy-visualization-custom-tables.md) to the desired entity.  
-1. Admin [previews and publishes the hierarchy to the organization](create-activate-hierarchy-visualizations.md#preview-and-publish-hierarchy).  
-1. Users [view data in a hierarchy](view-hierarchy-visualizations.md).  
+To get started with visual hierarchy, see: [Design and publish hierarchies](create-activate-hierarchy-visualizations.md).  
